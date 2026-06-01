@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aka's Stories Club</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Welcome to</p>
+      <h1>Aka's Stories Club</h1>
+      <p>Discover magical novels, comics, graphic adventures, and audio tales for every little explorer.</p>
+      <div class="hero-actions">
+        <button id="scrollToLibrary">Explore the Library</button>
+        <button id="toggleAdmin">Open Admin Upload</button>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="cloud"></div>
+      <div class="cloud cloud-small"></div>
+      <div class="character">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="book"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="filters-panel">
+      <div>
+        <h2>Browse by Category</h2>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="comic">Comics</button>
+          <button class="filter" data-filter="novel">Novels</button>
+          <button class="filter" data-filter="graphic">Graphic Novels</button>
+          <button class="filter" data-filter="audiobook">Audiobooks</button>
+        </div>
+      </div>
+      <div>
+        <h2>Age Range</h2>
+        <div class="filters">
+          <button class="filter active" data-age="all">All Ages</button>
+          <button class="filter" data-age="0-4">0-4</button>
+          <button class="filter" data-age="4-7">4-7</button>
+          <button class="filter" data-age="7-10">7-10</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="library-section">
+      <div class="section-header">
+        <h2>Featured Stories</h2>
+        <p>Use the filters to find comics, graphic novels, novels, or audiobooks perfect for your child.</p>
+      </div>
+      <div id="cards" class="cards-grid"></div>
+    </section>
+
+    <aside id="adminPanel" class="admin-panel hidden">
+      <div class="admin-header">
+        <h2>Admin Upload</h2>
+        <button id="closeAdmin" class="close-button">✕</button>
+      </div>
+      <p>Add a new story, comic, graphic novel, or audiobook to the library.</p>
+      <form id="uploadForm">
+        <label>
+          Title
+          <input type="text" id="title" required placeholder="A sparkling new story" />
+        </label>
+        <label>
+          Author
+          <input type="text" id="author" required placeholder="Storyteller name" />
+        </label>
+        <label>
+          Type
+          <select id="type" required>
+            <option value="novel">Novel</option>
+            <option value="comic">Comic</option>
+            <option value="graphic">Graphic Novel</option>
+            <option value="audiobook">Audiobook</option>
+          </select>
+        </label>
+        <label>
+          Age Range
+          <select id="ageRange" required>
+            <option value="0-4">0-4</option>
+            <option value="4-7">4-7</option>
+            <option value="7-10">7-10</option>
+          </select>
+        </label>
+        <label>
+          Description
+          <textarea id="description" required placeholder="A friendly summary of the story." rows="3"></textarea>
+        </label>
+        <label>
+          Cover Image URL
+          <input type="url" id="imageUrl" placeholder="https://example.com/cover.jpg" />
+        </label>
+        <label>
+          Audio URL (optional)
+          <input type="url" id="audioUrl" placeholder="https://example.com/audio.mp3" />
+        </label>
+        <button type="submit" class="submit-button">Upload Story</button>
+      </form>
+      <p class="admin-note">Uploads are saved in your browser so you can test the admin flow locally.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>Designed for curious readers and playful learners. Enjoy bright stories every day.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
