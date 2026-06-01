@@ -7,6 +7,8 @@ const scrollToLibrary = document.getElementById('scrollToLibrary');
 const filterButtons = Array.from(document.querySelectorAll('.filters-panel .filter[data-filter]'));
 const ageButtons = Array.from(document.querySelectorAll('.filters-panel .filter[data-age]'));
 
+const API_BASE = window.API_BASE || '';
+
 const defaultStories = [
   {
     title: 'The Cloud Adventure',
@@ -48,6 +50,17 @@ let selectedType = 'all';
 let selectedAge = 'all';
 
 function loadStories() {
+  if (API_BASE) {
+    // fetch from server
+    fetch(`${API_BASE}/api/stories`).then(r => r.json()).then(data => {
+      stories = Array.isArray(data) ? data : defaultStories;
+      renderLibrary();
+    }).catch(() => {
+      stories = defaultStories;
+      renderLibrary();
+    });
+    return;
+  }
   const stored = localStorage.getItem('akaStoriesLibrary');
   stories = stored ? JSON.parse(stored) : defaultStories;
   if (!stored) localStorage.setItem('akaStoriesLibrary', JSON.stringify(stories));
@@ -135,6 +148,32 @@ uploadForm.addEventListener('submit', (event) => {
     audioUrl: document.getElementById('audioUrl').value.trim()
   };
 
+  if (API_BASE) {
+    const token = localStorage.getItem('aka_admin_token');
+    fetch(`${API_BASE}/api/stories`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': token ? `Bearer ${token}` : ''
+      },
+      body: JSON.stringify(newStory)
+    }).then(async (res) => {
+      if (res.status === 201) {
+        const created = await res.json();
+        stories.unshift(created);
+        renderLibrary();
+        uploadForm.reset();
+        alert('Story added to server successfully!');
+      } else if (res.status === 401) {
+        alert('Unauthorized. Please login as admin first.');
+      } else {
+        const err = await res.json().catch(()=>({message:'Upload failed'}));
+        alert(err.message || 'Upload failed');
+      }
+    }).catch(() => alert('Upload failed — server unreachable'));
+    return;
+  }
+
   stories.unshift(newStory);
   saveStories();
   renderLibrary();
@@ -143,6 +182,27 @@ uploadForm.addEventListener('submit', (event) => {
 });
 
 toggleAdmin.addEventListener('click', () => {
+  if (API_BASE) {
+    const token = localStorage.getItem('aka_admin_token');
+    if (!token) {
+      const pwd = prompt('Admin password:');
+      if (!pwd) return;
+      fetch(`${API_BASE}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pwd })
+      }).then(async r => {
+        if (r.ok) {
+          const j = await r.json();
+          localStorage.setItem('aka_admin_token', j.token);
+          adminPanel.classList.toggle('hidden');
+        } else {
+          alert('Login failed');
+        }
+      }).catch(() => alert('Login failed — server unreachable'));
+      return;
+    }
+  }
   adminPanel.classList.toggle('hidden');
 });
 
