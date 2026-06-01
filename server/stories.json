@@ -1,0 +1,35 @@
+[
+  {
+    "title": "The Cloud Adventure",
+    "author": "Luna Joy",
+    "type": "novel",
+    "age": "4-7",
+    "description": "A gentle bedtime tale about sky friends who learn courage together.",
+    "imageUrl": "https://images.unsplash.com/photo-1547045662-2f573ee08b8c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "Bubble Hero Squad",
+    "author": "Mia Rivera",
+    "type": "comic",
+    "age": "7-10",
+    "description": "A bright comic adventure full of silliness, teamwork, and secret treasures.",
+    "imageUrl": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "Garden of Giggles",
+    "author": "Noah Bright",
+    "type": "graphic",
+    "age": "4-7",
+    "description": "Colorful panels walk children through a humming garden of friendly creatures.",
+    "imageUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "Starlight Sleep Song",
+    "author": "Harmony Wells",
+    "type": "audiobook",
+    "age": "0-4",
+    "description": "A soothing bedtime story with gentle music for the littlest listeners.",
+    "imageUrl": "https://images.unsplash.com/photo-1517423568366-8b835fa5e8d4?auto=format&fit=crop&w=800&q=80",
+    "audioUrl": "https://www.sample-videos.com/audio/mp3/crowd-cheering.mp3"
+  }
+]
